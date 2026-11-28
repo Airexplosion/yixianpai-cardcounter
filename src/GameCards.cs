@@ -37,7 +37,7 @@ namespace YxCounter
         bool _omni;                                        // 全能副职(FateStrategy 31)激活：其他副职元婴/化神各 4
         readonly List<int> _pickedCareers = new List<int>();   // 玩家已选副职(FZJXCareers 的值)
 
-        static CardPanel CP()
+        internal static CardPanel FindCardPanel()
         {
             var bp = ILRPanelBase.FindILRPanel<BattlePanel>();
             return bp == null ? null : bp.FindILRSubPanel<CardPanel>();
@@ -351,7 +351,7 @@ namespace YxCounter
         /// <summary>当前 owned（手牌+牌桌+玉瓶）的多重集：base id → 张数；不在对局返回 null。</summary>
         public Dictionary<int, int> OwnedSnapshot()
         {
-            var cp = CP();
+            var cp = FindCardPanel();
             if (cp == null) return null;
             var seen = new List<OwnedCard>();
             // 三处来源各自 try：任一处读挂了就【整拍作废】(返回 null，调用方跳过)，
@@ -402,7 +402,7 @@ namespace YxCounter
         public List<CardRef> HandBoardCards()
         {
             var list = new List<CardRef>();
-            var cp = CP();
+            var cp = FindCardPanel();
             if (cp == null) return list;
             try
             {
