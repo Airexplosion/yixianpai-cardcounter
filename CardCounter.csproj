@@ -2,6 +2,9 @@
   <PropertyGroup>
     <TargetFramework>net40</TargetFramework>
     <AssemblyName>CardCounter</AssemblyName>
+    <YxSdkDir Condition="'$(YxSdkDir)' == '' And '$(YX_SDK_DIR)' != ''">$(YX_SDK_DIR)</YxSdkDir>
+    <YxRefs Condition="'$(YxRefs)' == '' And '$(YX_REFS)' != ''">$(YX_REFS)</YxRefs>
+    <YxRefs Condition="'$(YxRefs)' != ''">$([MSBuild]::EnsureTrailingSlash('$(YxRefs)'))</YxRefs>
     <RootNamespace>YxCounter</RootNamespace>
     <LangVersion>7.3</LangVersion>
     <DebugType>none</DebugType>
@@ -15,10 +18,12 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
-    <ProjectReference Include="..\..\sdk\Yx.ModSdk.Core\Yx.ModSdk.Core.csproj"><Private>false</Private></ProjectReference>
-    <ProjectReference Include="..\..\sdk\Yx.ModSdk\Yx.ModSdk.csproj"><Private>false</Private></ProjectReference>
+    <ProjectReference Condition="'$(YxSdkDir)' == ''" Include="..\..\sdk\Yx.ModSdk.Core\Yx.ModSdk.Core.csproj"><Private>false</Private></ProjectReference>
+    <ProjectReference Condition="'$(YxSdkDir)' == ''" Include="..\..\sdk\Yx.ModSdk\Yx.ModSdk.csproj"><Private>false</Private></ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="Yx.ModSdk.Core" Condition="'$(YxSdkDir)' != ''"><HintPath>$(YxSdkDir)/Yx.ModSdk.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Yx.ModSdk" Condition="'$(YxSdkDir)' != ''"><HintPath>$(YxSdkDir)/Yx.ModSdk.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="DarkSun.HotUpdate"><HintPath>$(YxRefs)DarkSun.HotUpdate.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="DarkSun.UI"><HintPath>$(YxRefs)DarkSun.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="DarkSun.Utility"><HintPath>$(YxRefs)DarkSun.Utility.dll</HintPath><Private>false</Private></Reference>
